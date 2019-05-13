@@ -61,27 +61,27 @@ scv2.0의 프로젝트에서 담당 로직은 다음과 같다.
 ````
 scv2.0
 ├── .circleci		: circle ci 설정 파일
-├── common			: 공통 미들웨어/모듈 위치
+├── common		: 공통 미들웨어/모듈 위치
 ├── database		: 데이터베이스 초기화, 마이그레이션, 초기 데이터 파일 위치
 │ 	├── init-tables : DB 테이블 초기화
 │ 	├── migrations	: DB 테이블 수정 내용
-│ 	└── seeds		: 초기 데이터 seed 파일
-├── models			: ORM 사용을 위한 데이터베이스 모델
+│ 	└── seeds	: 초기 데이터 seed 파일
+├── models		: ORM 사용을 위한 데이터베이스 모델
 │ 	├── tb-bglam-users.js
 │ 	├── tb-shops.js
 │ 	├── ...
-├── routes			: 라우터 위치
-│ 	├── app-b2b		: 앱 업체용 라우터
+├── routes		: 라우터 위치
+│ 	├── app-b2b	: 앱 업체용 라우터
 │ 	│	├── business
 │ 	│	│ 	├── business-app-b2b-route.js
 │ 	│	│ 	├── ...
-│ 	├── app-b2c		: 앱 고객용 라우터
-│ 	├── common		: 앱/웹 공통으로 사용될 수 있는 라우터
+│ 	├── app-b2c	: 앱 고객용 라우터
+│ 	├── common	: 앱/웹 공통으로 사용될 수 있는 라우터
 │ 	│	├── access
 │ 	│	│ 	├── access-common-route.js
 │ 	│	│ 	├── ...
-│ 	├── swagger		: API 문서화를 위한 swagger 라우터
-│ 	├── web-b2c		: 웹 고객용 라우터
+│ 	├── swagger	: API 문서화를 위한 swagger 라우터
+│ 	├── web-b2c	: 웹 고객용 라우터
 │ 	├── web-common	: 웹 고객/업체 공통으로 사용될 수 있는 라우터
 ├── scheduler
 │ 	├── elasticsearch-scheduler.js
@@ -93,7 +93,7 @@ scv2.0
 ├── config.js		: dev/test/production에 따른 계정/설정 정보
 ├── package.json	: npm 정보	
 ├── swagger.js		: swagger 초기화
-└── app.js			: express app 초기화
+└── app.js		: express app 초기화
 ````
 
 ## routes
