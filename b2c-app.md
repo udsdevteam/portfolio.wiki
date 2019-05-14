@@ -102,37 +102,37 @@ b2c-app
 │ 	│	│ 	│ 	├── SignUpUserInfoFormPage.b2c.tsx
 │ 	│	│ 	│ 	├── ...
 │ 	│	│ 	├── ...
-│ 	├── b2b									: 업체용 앱
-│ 	│	├── ... 							: (b2c와 동일구조)
-│ 	├── store								: rematch를 이용한 앱 state 저장소
-│ 	│ 	├── models							: state 모델 정의
+│ 	├── b2b						: 업체용 앱
+│ 	│	├── ... 				: (b2c와 동일구조)
+│ 	├── store					: rematch를 이용한 앱 state 저장소
+│ 	│ 	├── models				: state 모델 정의
 │ 	│ 	│ 	├── b2c
-│ 	│ 	│ 	│ 	├──	domain					: 서버에서 받은 원본 domain 데이터
+│ 	│ 	│ 	│ 	├──	domain		: 서버에서 받은 원본 domain 데이터
 │ 	│ 	│ 	│ 	│ 	├──	access-b2c-domain-model.ts
 │ 	│ 	│ 	│ 	│ 	├──	...
-│ 	│ 	│ 	│ 	├──	ui					: domain 데이터를 가공한 ui용 데이터
+│ 	│ 	│ 	│ 	├──	ui		: domain 데이터를 가공한 ui용 데이터
 │ 	│ 	│ 	│ 	│ 	├──	chat-lit-b2c-ui-model.ts
 │ 	│ 	│ 	│ 	│ 	├──	...
 │ 	│ 	│ 	├── b2b
-│ 	│ 	│ 	│ 	├──	 ...					: (b2c와 동일구조)
+│ 	│ 	│ 	│ 	├──	 ...		: (b2c와 동일구조)
 │ 	│ 	│ 	├── common
-│ 	│ 	│ 	│ 	├──	 ...					: (b2c와 동일구조)
-│ 	│ 	│ 	├── helper						: model 셋팅시 helper 함수 모음
-│ 	│ 	│ 	│ 	├──	 res-helper.ts				: 서버 통신 후 response 셋팅 헬퍼
+│ 	│ 	│ 	│ 	├──	 ...		: (b2c와 동일구조)
+│ 	│ 	│ 	├── helper			: model 셋팅시 helper 함수 모음
+│ 	│ 	│ 	│ 	├──	 res-helper.ts	: 서버 통신 후 response 셋팅 헬퍼
 │ 	│ 	│ 	│ 	├──	 ...
-│ 	│ 	├── types.tx							: 모델에서 사용하는 공통 interface 모음
-│ 	│ 	└── index.ts							: rematch 초기화
-│ 	├── utils								: 공통 유틸 함수 모음
+│ 	│ 	├── types.tx				: 모델에서 사용하는 공통 interface 모음
+│ 	│ 	└── index.ts				: rematch 초기화
+│ 	├── utils					: 공통 유틸 함수 모음
 │ 	│	├── image-util.ts							
 │ 	│	├── ...
-│ 	└── index.tsx								: react native 최초 진입 코드
-├── env										: dev/test/production에 따른 env 정보
-├── static									: static 파일
-├── .babelrc									: es 최신버전 사용을 위한 바벨 적용시
-├── package.json								: npm 정보	
-├── tsconfig.json								: 타입스크립트 설정
-├── tslint.json									: 타입스크립트 린트 설정
-└── index.js									: react native 초기화
+│ 	└── index.tsx					: react native 최초 진입 코드
+├── env							: dev/test/production에 따른 env 정보
+├── static						: static 파일
+├── .babelrc						: es 최신버전 사용을 위한 바벨 적용시
+├── package.json					: npm 정보	
+├── tsconfig.json					: 타입스크립트 설정
+├── tslint.json						: 타입스크립트 린트 설정
+└── index.js						: react native 초기화
 ````
 
 - `src/components`
