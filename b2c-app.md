@@ -172,41 +172,41 @@ b2c-app
     - `state`는 앱의 변수 값들이 저장된다.
     - `reducers`는 state 값을 변화시키는 함수로 구성된다.
     - `effetcts`는 비동기 호출(http)이 필요한 함수들이 선언된다.
+    ````typescript
+    // src/models/common/domain/account-b2c-domain-model.ts
+    export const $isAuthToken = createModel({
+      state: isAuthTokenState as IIsAuthTokenState,
+      reducers: {
+        setState: (state, payload) => ({ ...state, ...payload }),
+        setInitialState: (state, payload = isAuthTokenState) => payload,
+      } as IIsAuthTokenReducers,
+      // 비동기 호출(http)이 필요한 경우 effects를 활용한다.
+      effects: {
+        async getIsAuthToken() {
+          // isLoading 값을 두어, 로딩바를 컨트롤 한다.
+          this.setState({ res: { isLoading: true} })
+          const res = await axios.post('/common/access/auth-token/is-auth-token')
 
-````typescript
-// src/models/common/domain/account-b2c-domain-model.ts
-export const $isAuthToken = createModel({
-  state: isAuthTokenState as IIsAuthTokenState,
-  reducers: {
-    setState: (state, payload) => ({ ...state, ...payload }),
-    setInitialState: (state, payload = isAuthTokenState) => payload,
-  } as IIsAuthTokenReducers,
-  // 비동기 호출(http)이 필요한 경우 effects를 활용한다.
-  effects: {
-    async getIsAuthToken() {
-      // isLoading 값을 두어, 로딩바를 컨트롤 한다.
-      this.setState({ res: { isLoading: true} })
-      const res = await axios.post('/common/access/auth-token/is-auth-token')
+          if (res.status === 200) {
+            this.setState({
+              isAuthToken: res.data.isAuthToken,
+              // successRes라는 helper 함수를 통해, 균일한 response값을 만든다.
+              res: successRes(res)
+            })
+            // 성공여부 및 http status 값을 리턴한다.
+            return successReturn()
+          } else {
+            this.setState({
+              isAuthToken: res.data.isAuthToken,
+              res: failRes(res)
+            })
+            return failReturn(res)
+          }
+        }
+      } as IIsAuthTokenEffects
+    })
+    ````
 
-      if (res.status === 200) {
-        this.setState({
-          isAuthToken: res.data.isAuthToken,
-          // successRes라는 helper 함수를 통해, 균일한 response값을 만든다.
-          res: successRes(res)
-        })
-        // 성공여부 및 http status 값을 리턴한다.
-        return successReturn()
-      } else {
-        this.setState({
-          isAuthToken: res.data.isAuthToken,
-          res: failRes(res)
-        })
-        return failReturn(res)
-      }
-    }
-  } as IIsAuthTokenEffects
-})
-````
 
 
 
