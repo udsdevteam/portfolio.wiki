@@ -207,17 +207,56 @@ b2c-app
     })
     ````
 # 주요 기능
-- 로그인
-- 카톡 로그인
+*비글램 b2c App 시연영상*
+
+[![시연영상](https://i9.ytimg.com/vi/M_faTTDGKUI/mqdefault.jpg?sqp=CMj69eYF&rs=AOn4CLDlSE0zH0sjP49OMVWnKw7x0GDn_w&time=1558019643826)](http://www.youtube.com/watch?v=M_faTTDGKUI "bGlam b2c app")
+
+- 일반/카카오 로그인
+  - JWT 토큰 인증방식으로 로그인 기능 구현
+  - 포커스 아웃시, validation 되도록 작업
+
+<img src='https://i.postimg.cc/PxMXq93x/login.png' width="200" border='0' alt='login'/>
+
 - 검색페이지
+  - elasticsearch를 통한 통합검색
+  - infinite scrolling/lazy loading
+  - 가격/필터 검색 기능
+  - 서비스별/업체별/지도 검색 기능
+
+
+<img src="https://i.postimg.cc/0NxhNQLY/search.png" width="200" />
+
 - 채팅
+  - chatkit을 활용한 채팅 리스트/내역
+  - 새 채팅 도착 알림
+  - 온/오프라인 여부, 채팅입력중 여부, 읽음 여부 체크 기능
+  - 채팅 내 관심상품/구매한 상품 리스팅
+  - 채팅 내 서비스 예약기능
+
+<img src="https://i.postimg.cc/C15PZfJq/chat.png" width="200" />
+
 - 결제과정
-- 업체로그인
-- 티켓 확인
-- 예약 지정
-- 사용완료처리
-- 환불 요청
-- 환불 처리
+
+  - iamport 모듈 통한 결제 연동
+  - 티켓 개수 변경
+  - 쿠폰입력, 포인트 사용 기능
+
+  <img src="https://i.postimg.cc/VvbKgQxs/pay-1.png" width="200" />
+
+- 구매내역
+
+  - 사용가능/사용완료/환불요청/환불 완료 탭
+  - 업체 및 고객센터 채팅 문의
+
+<img src="https://i.postimg.cc/sgyRMwWG/paymented.png" width="200" />
+
+- 업체 티켓 관리
+  - 구매내역/사용예정/사용완료/정산내역 탭
+  - 예약하기
+  - 고객과 채팅 기능
+  - 완료 처리
+
+<img src="https://i.postimg.cc/8zHgMMdK/works-ticket.png" width="200" />
 
 
 # 향후 발전 방향 (b2c-app)
