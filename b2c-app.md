@@ -137,7 +137,7 @@ b2c-app
 
 - `src/components`
 
-  - `props`를 통해 컴포넌트 내에서 state가 바뀌지 않는 순서 컴포넌트들이 위치한다.
+  - `props`를 통해 컴포넌트 내에서 state가 바뀌지 않는 순수 컴포넌트들이 위치한다.
 
 - `src/containers`
 
