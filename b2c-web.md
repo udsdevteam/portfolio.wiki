@@ -75,7 +75,7 @@ b2c-app
 
 - `pages/_document.tsx`
 
-  - 서버사이드에서 렌더링
+  - 서버사이드에서만 렌더링된다.
   - `static css/js` 파일들이 import 된다
 
 - `src/server`
