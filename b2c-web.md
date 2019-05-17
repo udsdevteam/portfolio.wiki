@@ -6,11 +6,11 @@ SSR을 위한 react의 next.js 프로젝트로서, next.js의 기본 구조를 �
 b2c-app
 ├── .circleci						: circle ci 설정 파일
 ├── pages
-│ 	├── common						: 고객/업주 공통 페이지
+│ 	├── common					: 고객/업주 공통 페이지
 │ 	│	├── Chat.common.page.tsx
 │ 	│	├── Chat.common.style.css
 │ 	│	├── ...
-│ 	├── b2c							: 고객 전용 페이지(common과 동일구조)
+│ 	├── b2c						: 고객 전용 페이지(common과 동일구조)
 │ 	├── _app.tsx					: 웹 최초 초기화시 실행
 │ 	├── _document.tsx				: 서버사이드에서 렌더 되는 header/meta 정보
 │ 	├── index.tsx					: 메인페이지			
@@ -27,9 +27,9 @@ b2c-app
 │ 	│	│ 	│ 	├── ChatList.b2b.style.css
 │ 	│	│ 	│ 	├── ...
 │ 	│	│ 	├──...
-│ 	│	├── b2c						: (b2b와 동일구조)
-│ 	│	├── common					: (b2b와 동일구조)
-│ 	├── layouts						: 레이아웃
+│ 	│	├── b2c					: (b2b와 동일구조)
+│ 	│	├── common				: (b2b와 동일구조)
+│ 	├── layouts					: 레이아웃
 │ 	│ 	├── partial
 │ 	│ 	│ 	├── Header.tsx
 │ 	│ 	│ 	├── ...
@@ -38,30 +38,30 @@ b2c-app
 │ 	├── server
 │ 	│	├── index.js				: next 서버 초기화
 │ 	│	└── next-routes.js			: 라우터 정의
-│ 	├── store						: rematch를 이용한 앱 state 저장소
-│ 	│ 	├── models					: state 모델 정의
+│ 	├── store					: rematch를 이용한 앱 state 저장소
+│ 	│ 	├── models				: state 모델 정의
 │ 	│ 	│ 	├── b2c
-│ 	│ 	│ 	│ 	├──	domain			: 서버에서 받은 원본 domain 데이터
+│ 	│ 	│ 	│ 	├──	domain		: 서버에서 받은 원본 domain 데이터
 │ 	│ 	│ 	│ 	│ 	├──	access-b2c-domain-model.ts
 │ 	│ 	│ 	│ 	│ 	├──	...
-│ 	│ 	│ 	│ 	├──	ui				: domain 데이터를 가공한 ui용 데이터
+│ 	│ 	│ 	│ 	├──	ui		: domain 데이터를 가공한 ui용 데이터
 │ 	│ 	│ 	│ 	│ 	├──	chat-lit-b2c-ui-model.ts
 │ 	│ 	│ 	│ 	│ 	├──	...
-│ 	│ 	│ 	├── b2b					: (b2c와 동일구조)
-│ 	│ 	│ 	├── common				: (b2c와 동일구조)
-│ 	│ 	│ 	├── helper				: model 셋팅시 helper 함수 모음
+│ 	│ 	│ 	├── b2b				: (b2c와 동일구조)
+│ 	│ 	│ 	├── common			: (b2c와 동일구조)
+│ 	│ 	│ 	├── helper			: model 셋팅시 helper 함수 모음
 │ 	│ 	│ 	│ 	├──	 res-helper.ts	: 서버 통신 후 response 셋팅 헬퍼
 │ 	│ 	│ 	│ 	├──	 ...
 │ 	│ 	├── types.tx				: 모델에서 사용하는 공통 interface 모음
 │ 	│ 	└── index.ts				: rematch 초기화
-│ 	├── utils						: 공통 유틸 함수 모음
+│ 	├── utils					: 공통 유틸 함수 모음
 │ 	│	├── image-util.ts							
 │ 	│	├── ...
-├── env								: dev/test/production에 따른 env 정보
-├── static							: static 파일
+├── env							: dev/test/production에 따른 env 정보
+├── static						: static 파일
 ├── .babelrc						: es 최신버전 사용을 위한 바벨 적용시
 ├── next.config.js					: next 설정 파일
-├── postcss.config.js				: postcss config 파일
+├── postcss.config.js				        : postcss config 파일
 ├── package.json					: npm 정보	
 ├── tsconfig.json					: 타입스크립트 설정
 └── tslint.json						: 타입스크립트 린트 설정
