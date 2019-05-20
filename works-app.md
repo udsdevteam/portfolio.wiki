@@ -21,6 +21,135 @@
 ## 비지니스 서포트  (business support)
 파트너 사용자 입장에서의 필요한 기능을 제공하여 더욱 프로그램에 몰입을 할 수 있도록 돕고 실제로 비지니스에 유효하도록 데이터 분석을 통해서 정보를 제공해 줄 수 있는 플랫폼으로 발전 시키는 부분이 필요하다.
 
+# 프로젝트 설계도
+
+하이브리드 앱 제작을 위한 quasar framework의 기본 구성을 지켰다.
+
+````
+works-app
+├── .quasar							: quasar 설정 파일
+├── src
+│ 	├── pages						: 페이지
+│ 	│	├── access
+│ 	│	│ 	├── SignInPage.vue
+│ 	│	│ 	├── ...
+│ 	├── components					: stateless 순수 컴포넌트
+│ 	│	├── CheckboxComponent.vue
+│ 	│	│ 	├── ...
+│ 	├── containers					: stateful 컴포넌트
+│ 	│	├── laboratory
+│ 	│	│ 	├── LaboratoryContainer.vue
+│ 	│	│ 	├── ...
+│ 	├── layouts						: 레이아웃
+│ 	│ 	├── partial
+│ 	│ 	│ 	├── Header.tsx
+│ 	│ 	│ 	├── ...
+│ 	│ 	├── Blank.layout.tsx
+│ 	│ 	├── ...
+│ 	├── plugins						: 앱 초기화시 등록될 플러그인들
+│ 	│	├── axios.js
+│ 	│	├── lodash.js
+│ 	│	├── ...
+│ 	├── store						: vuex 관련 파일
+│ 	│ 	├── helper
+│ 	│ 	│ 	└── model-helper.js
+│ 	│ 	├── layout-model.js
+│ 	│ 	├── ...
+│ 	│ 	└── index.ts
+│ 	├── router						: 라우터
+│ 	│	├── index.js		
+│ 	│	└── routes.js	
+│ 	├── statics						: 스태틱 파일
+│ 	└── App.vue						: vue 최초 진입 파일
+├── config							: dev/test/production에 따른 env 정보
+├── dist							: 웹으로 빌드시 결과 html/js/css 파일
+├── .babelrc						: es 최신버전 사용을 위한 바벨 적용시
+├── quasar.conf.js					: quasar 설정 파일
+├── postcssrc.js					: postcss config 파일
+├── package.json					: npm 정보	
+├── tsconfig.json					: 타입스크립트 설정
+└── tslint.json						: 타입스크립트 린트 설정
+````
+
+- `src/store/layout-model.js`
+
+  - 모델 파일은 state / getters / mutations / actions로 구성
+
+  - `namespaced: true` 값을 통해, 중복된 값이 없도록 한다.
+
+  - helper를 통해 공통적으로 필요한 변수 및 함수를 추가한다.
+
+  - state : 변수와 http 통신에 필요한 상태값, 성공여부 등이 들어간다.
+
+  - getter : UI에 렌더링에 필요한 state변수의 경우는 getter를 통해 사용한다.
+
+  - mutation : state 변경시 mutation을 통해서만 할 수 있다.
+
+  - actions : state를 변경하기 위해, http 통신을 사용하는 경우 action을 호출하고 action내에서 mutation을 호출한다.
+
+````js
+// layout-model.js
+import { stateHelper, mutationHelper, getterHelper } from './helper/model-helper'
+
+const state = {
+	...stateHelper,
+	isDrawerOpen: false,
+}
+
+const getters = {
+    ...getterHelper,
+    getIsDrawerOpen: state => state.isDrawerOpen
+}
+
+const mutations = {
+    ...mutationHelper,
+    SET_IS_DRAWER_OPEN: (state, payload) => state.isDrawerOpen = payload
+}
+
+const actions = {
+}
+
+export const layout = {
+    state,
+    getters,
+    mutations,
+    actions,
+    namespaced: true
+}
+````
+
+
+
+# 주요 기능
+*비글램 업체용 works App 시연영상*
+
+[![시연영상](https://i.postimg.cc/Pr4nmy5B/image.png)](https://youtu.be/ynQbqWL6l-g "bGlam works app")
+
+- 로그인
+
+  - JWT 토큰 인증방식으로 로그인 기능 구현
+- 상점관리/서비스/사업관리
+  - 태그, 이미지, 운영시간, 태그, 주소 등 다양한 값 CRUD 및 validation
+- 직원가입 및 관리
+  - 사업자 가입
+  - 직원 가입 : 회사코드를 입력하여 사업장에 직원으로 가입
+  - 사업장에 소속된 직원 권한 정보 관리
+- 예약관리
+  - 예약 준비/완료/예약취소 기능
+  - 예약 정보 수정
+
+<img src="https://i.postimg.cc/g2ZyCSL7/image.png" width="200" />
+
+- 스케줄 관리
+
+  - vue fullcalendar를 통해 제작
+  - 예약 내용 확인
+  - 예약 등록 및 수정 : 드래그 앤 드롭을 통해 예약 등록
+
+<img src="https://i.postimg.cc/tRNMfTG6/image.png" width="500" />
+
+
+
 # 향후 발전 방향(partner-app)
 - 타입스크립트를 일부만 적용범위를 확장하여 정적 분석을 통해서 오류 최소화
 - 기능이 추가될 수록 논리적인 데이터 모델링에 대한 검토는 필수
