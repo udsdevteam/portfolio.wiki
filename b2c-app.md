@@ -209,7 +209,7 @@ b2c-app
 # 주요 기능
 *비글램 b2c App 시연영상*
 
-[![시연영상](https://i9.ytimg.com/vi/M_faTTDGKUI/mqdefault.jpg?sqp=CMj69eYF&rs=AOn4CLDlSE0zH0sjP49OMVWnKw7x0GDn_w&time=1558019643826)](http://www.youtube.com/watch?v=M_faTTDGKUI "bGlam b2c app")
+[![시연영상](https://i.postimg.cc/Prmr01r4/image.png)](http://www.youtube.com/watch?v=M_faTTDGKUI "bGlam b2c app")
 
 - 일반/카카오 로그인
   - JWT 토큰 인증방식으로 로그인 기능 구현
